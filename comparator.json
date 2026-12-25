@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mersenne.sq_dvd_mersenne_iff_isWieferichPrime",
+    "Mersenne.rotkiewicz_infinite_non_wieferich_of_squarefree_mersenne"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

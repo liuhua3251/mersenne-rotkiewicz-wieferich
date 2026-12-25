@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Rotkiewicz's Theorem on Squarefree Mersenne Numbers and Non-Wieferich Primes"
+  description: >-
+    A Lean 4 / Mathlib formalization of Rotkiewicz's (1965) theorem connecting squarefree
+    Mersenne numbers to non-Wieferich primes: (1) for primes q and p with p | 2^q - 1,
+    p^2 | 2^q - 1 if and only if p is a Wieferich prime; and (2) if infinitely many
+    Mersenne numbers 2^n - 1 are squarefree, then there are infinitely many non-Wieferich
+    primes. Both proofs are completely elementary via multiplicative order modulo p and
+    binomial lifting modulo p^2.
+  authors:
+    - name: "liuhua (GitHub: liuhua3251)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "liuhua (GitHub: liuhua3251)"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11A41"]
+
+sources:
+  - title: "Sur les nombres de Mersenne dépourvus de diviseurs carrés et sur les nombres naturels n, tels que n^2 | 2^n - 2"
+    authors:
+      - "Andrzej Rotkiewicz"
+    id: "https://eudml.org/doc/258821"
+    type: "article"
+    location: "Mat. Vesnik 2(17) (1965), 78–80"
+    relationship: "formalizes"
+    note: >-
+      Proves that every prime divisor of a squarefree Mersenne number is non-Wieferich,
+      and hence infinitely many squarefree Mersenne numbers imply infinitely many
+      non-Wieferich primes.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      The IsWieferichPrimeBase / IsWieferichPrime definitions match
+      FormalConjecturesForMathlib.NumberTheory.WieferichPrime verbatim.
+
+status:
+  scope: >-
+    Proves Mersenne.sq_dvd_mersenne_iff_isWieferichPrime and
+    Mersenne.rotkiewicz_infinite_non_wieferich_of_squarefree_mersenne without sorry,
+    admit, native_decide, or non-standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini"]
+      framework: "Gemini CLI / coding agent"
+      tool_setup: >-
+        AI-assisted Lean 4 formalization under human direction pinned to Lean v4.36.0
+        and Mathlib v4.36.0.
+  notes: >-
+    Static hygiene checked with scripts/check-lean-sources.py; full Lean build, pp.all
+    identity, axiom audit, and lake comparator verified outside sandbox.
+
+fidelity:
+  divergences: >-
+    None known. Challenge.lean and Solution.lean declare identical public imports,
+    definitions, and theorem statements.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Self-assessed; no independent human referee has reviewed the formalization yet.
+
+alignment:
+  namespace: "Mersenne"
+  statements:
+    - source: "Rotkiewicz (1965), Mat. Vesnik 2(17), 78–80"
+      lean: "Mersenne.sq_dvd_mersenne_iff_isWieferichPrime"
+      module: "Solution"
+      status: "proved"
+      note: "For primes q, p with p ∣ mersenne q, p ^ 2 ∣ mersenne q ↔ IsWieferichPrime p."
+    - source: "Rotkiewicz (1965), Mat. Vesnik 2(17), 78–80"
+      lean: "Mersenne.rotkiewicz_infinite_non_wieferich_of_squarefree_mersenne"
+      module: "Solution"
+      status: "proved"
+      note: "Infinitely many squarefree Mersenne numbers imply infinitely many non-Wieferich primes."
+
+acknowledgements: >-
+  Built on Lean 4 (v4.36.0) and Mathlib. Follows the Palomar Registry v0.4 layout
+  and FormalConjecturesForMathlib conventions.
